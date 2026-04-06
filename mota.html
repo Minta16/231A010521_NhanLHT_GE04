@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Giải thuật - Thiện Nhân - EG04</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-gray: #f8f9fa;
+            --border-color: #dfe6e9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: #f1f2f6;
+            padding: 40px 20px;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 { font-size: 2rem; color: var(--primary-color); margin-bottom: 10px; text-transform: uppercase; }
+        .student-info { font-size: 1.1rem; color: var(--text-light); }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 25px;
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        h3 { font-size: 1.2rem; margin: 20px 0 10px; color: #444; }
+
+        p { margin-bottom: 15px; text-align: justify; }
+
+        ul { margin-bottom: 20px; padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        code {
+            background: #f1f2f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #d63031;
+            font-size: 0.95em;
+        }
+
+        .highlight-box {
+            background: var(--bg-gray);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tech-item {
+            background: var(--secondary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .report-container { padding: 30px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        <header>
+            <h1>Mô tả cách làm</h1>
+            <div class="student-info">
+                <p><strong>Sinh viên:</strong> Lê Hoàng Thiện Nhân</p>
+                <p><strong>Mã số sinh viên:</strong> 231A010521</p>
+                <p><strong>Đề tài:</strong> Movie Discovery App (EG04)</p>
+            </div>
+            <div class="tech-stack">
+                <span class="tech-item">HTML</span>
+                <span class="tech-item">CSS</span>
+                <span class="tech-item">JavaScript</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>1. Phân tích Bố cục UI/UX (Bài 1)</h2>
+            <p>Trang web được xây dựng dựa trên nguyên lý <strong>Mobile-First</strong> và <strong>Grid System</strong> chuyên nghiệp:</p>
+            <ul>
+                <li><strong>CSS Grid Layout:</strong> Sử dụng <code>display: grid</code> để phân chia Sidebar và Main Content. Việc sử dụng <code>grid-template-columns: 280px 1fr</code> đảm bảo Sidebar luôn cố định độ rộng trong khi danh sách phim tự động giãn theo màn hình.</li>
+                <li><strong>Responsive:</strong> Sử dụng Media Queries để chuyển đổi từ Grid 2 cột sang 1 cột trên Mobile, tối ưu hóa không gian hiển thị.</li>
+                <li><strong>Light/Dark Mode:</strong> Hệ thống sử dụng <strong>CSS Variables</strong> biến màu sắc thành các thực thể động. Giải thuật xử lý theme được đặt ngay trong thẻ <code>&lt;head&gt;</code> để ngăn chặn hiện tượng nhấp nháy trắng (Flicker) khi người dùng tải lại trang ở chế độ tối.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Giải thuật Xử lý Dữ liệu (Bài 2)</h2>
+            <div class="highlight-box">
+                <p><strong>Cơ chế Lọc Đa điều kiện:</strong> Đây là linh hồn của ứng dụng, cho phép người dùng tìm kiếm đồng thời theo Tên và Thể loại.</p>
+            </div>
+            <ul>
+                <li><strong>Trích xuất Thể loại Tự động:</strong> Thay vì khai báo thủ công, ứng dụng sử dụng phương thức <code>flatMap()</code> kết hợp với <code>new Set()</code> để tự động tìm ra tất cả các thể loại duy nhất có trong mảng dữ liệu. Điều này giúp hệ thống tự cập nhật khi thêm phim mới.</li>
+                <li><strong>Hàm Filter Tích hợp:</strong> Sử dụng phương thức <code>filter()</code> của Array để duyệt qua mảng phim. Logic lọc: <code>matchTitle && matchGenre</code>. Chỉ những bộ phim thỏa mãn cả từ khóa tìm kiếm VÀ thuộc danh sách thể loại đang được tick mới được hiển thị.</li>
+                <li><strong>Tối ưu Debounce:</strong> Áp dụng kỹ thuật trì hoãn (Debounce) 400ms cho ô tìm kiếm. Giải thuật này giúp trình duyệt không phải thực hiện lọc lại dữ liệu liên tục sau mỗi phím gõ, tăng hiệu năng và độ mượt mà của ứng dụng.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Trải nghiệm Người dùng & Sáng tạo (Bài 3)</h2>
+            <p>Để nâng cao tính thực tế của ứng dụng, các tính năng sau đã được cài đặt:</p>
+            <ul>
+                <li><strong>Hệ thống Đánh giá (Rating):</strong> Sử dụng kỹ thuật duyệt DOM để cập nhật trạng thái các ngôi sao dựa trên vị trí index khi người dùng click.</li>
+                <li><strong>Yêu thích (Favorite):</strong> Sử dụng mảng để lưu trữ ID phim yêu thích và đồng bộ trực tiếp với <code>localStorage</code>, đảm bảo dữ liệu không bị mất khi đóng trình duyệt.</li>
+                <li><strong>Xử lý Bất đồng bộ Giả lập:</strong> Nút "Xem Trailer" được lập trình với <code>setTimeout</code> và <code>spinner</code> để mô phỏng quá trình kết nối server, tạo cảm giác về một ứng dụng web thực thụ đang vận hành.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Tối ưu hóa Tài nguyên (Bài 4)</h2>
+            <ul>
+                <li><strong>Nén hình ảnh:</strong> Tất cả hình ảnh trong thư mục <code>img/</code> được nén qua công cụ Squoosh để đạt sự cân bằng giữa dung lượng (dưới 100KB) và chất lượng hiển thị.</li>
+                <li><strong>Triển khai (Deployment):</strong> Ứng dụng đã được triển khai thành công trên môi trường Hosting miễn phí, sẵn sàng cho việc kiểm thử thực tế.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>© 2026 Thiện Nhân - Báo cáo thực hiện đồ án Lập trình Web</p>
+            <p><em>Mã đề: EG04 - Khoa Công nghệ Thông tin</em></p>
+        </footer>
+    </div>
+
+</body>
+</html>
